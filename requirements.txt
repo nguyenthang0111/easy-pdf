@@ -1,0 +1,10 @@
+fastapi>=0.110,<1
+uvicorn>=0.29,<1
+python-multipart>=0.0.9
+pypdf>=5,<7
+pdfplumber>=0.11,<0.12
+# Render ảnh xem trước khi máy không có pdftoppm (Poppler)
+pypdfium2>=4.30
+pillow>=10
+# Vẽ chữ (Nhật, Việt) và hình của người dùng lên PDF
+fpdf2>=2.8,<3

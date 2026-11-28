@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chèn cột trống vào PDF</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Chèn cột trống vào bảng trong PDF</h1>
+    <label class="button">
+      Tải PDF lên
+      <input type="file" id="file" accept="application/pdf,.pdf">
+    </label>
+  </header>
+
+  <div id="message" role="alert" hidden></div>
+
+  <div id="dropzone">
+    <p><strong>Kéo thả file PDF vào đây</strong></p>
+    <p class="muted">hoặc bấm “Tải PDF lên”. Tối đa 50 MB, PDF có lớp chữ (không phải bản scan).</p>
+  </div>
+
+  <main id="workspace" hidden>
+    <section class="left">
+      <p class="muted">Bấm vào vạch để chọn điểm chèn. Bấm chỗ khác trên ảnh để thêm vạch thủ công.</p>
+      <p><a id="edit-original" class="button">✎ Không thêm cột, viết trên file gốc</a></p>
+      <div id="stage">
+        <img id="preview" alt="Xem trước trang 1" draggable="false">
+        <div id="overlay"></div>
+      </div>
+    </section>
+
+    <aside class="right">
+      <section class="card">
+        <h2>Điểm chèn</h2>
+        <p id="no-cuts" class="muted">Chưa chọn điểm chèn nào.</p>
+        <ul id="cuts"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Tùy chọn</h2>
+        <label class="row">
+          <input type="checkbox" id="header-enabled">
+          Giữ tiêu đề trang 1 ở giữa (không cắt theo cột)
+        </label>
+        <label class="row indent">
+          Chiều cao dải tiêu đề
+          <input type="number" id="header-height" min="0" step="0.5"> pt
+        </label>
+        <label class="row">
+          <input type="checkbox" id="fit-a4">
+          Co về khổ A4
+        </label>
+        <p id="size-info"></p>
+        <p id="size-warning" class="warning" hidden>Trang rộng hơn A4; khi in hãy chọn “Vừa trang”.</p>
+        <div class="actions">
+          <button type="button" id="study" class="button primary" disabled>✎ Tạo cột và viết luôn</button>
+          <button type="button" id="create" class="button" disabled>Chỉ tạo PDF để tải/in</button>
+          <div id="progress" hidden>
+            <progress id="progress-bar"></progress>
+            <span id="progress-text"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="result" hidden>
+        <h2>Kết quả</h2>
+        <div class="pager">
+          <button type="button" id="prev" class="button small">‹ Trước</button>
+          <span id="page-label"></span>
+          <button type="button" id="next" class="button small">Sau ›</button>
+        </div>
+        <img id="result-image" alt="Xem trước kết quả">
+        <a id="download" class="button primary">Tải về</a>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="muted">File tạm được tự động xóa sau 1 giờ.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
